@@ -30,6 +30,10 @@ class PerbaikanServisService
     {
         $fotoPath = Storage::disk()->putFile('servis/kerusakan', $foto);
 
+        if (! is_string($fotoPath) || $fotoPath === '') {
+            throw new \RuntimeException('Gagal mengunggah foto bukti kerusakan ke penyimpanan.');
+        }
+
         try {
             return DB::transaction(function () use ($servis, $data, $teknisi, $fotoPath): LaporanKerusakan {
                 /** @var Servis $locked */

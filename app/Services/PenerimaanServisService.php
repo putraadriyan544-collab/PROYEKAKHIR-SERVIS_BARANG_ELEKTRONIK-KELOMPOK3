@@ -32,6 +32,10 @@ class PenerimaanServisService
 
         if ($fotoAwal !== null) {
             $fotoPath = Storage::disk()->putFile('servis/awal', $fotoAwal);
+
+            if (! is_string($fotoPath) || $fotoPath === '') {
+                throw new \RuntimeException('Gagal mengunggah foto kondisi awal ke penyimpanan.');
+            }
         }
 
         return DB::transaction(function () use ($data, $admin, $fotoPath): array {

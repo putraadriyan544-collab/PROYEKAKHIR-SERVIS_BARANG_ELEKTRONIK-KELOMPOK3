@@ -14,7 +14,7 @@ abstract class Controller
     {
         $disk = Storage::disk();
 
-        if (! is_string($path) || $path === '' || ! $disk->exists($path)) {
+        if (! is_string($path) || $path === '' || $path === 'false' || $path === '0' || ! $disk->exists($path)) {
             abort(404);
         }
 

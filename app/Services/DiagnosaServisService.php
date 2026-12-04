@@ -37,7 +37,13 @@ class DiagnosaServisService
         $fotoPaths = [];
         foreach ($fotos as $foto) {
             if ($foto instanceof UploadedFile) {
-                $fotoPaths[] = Storage::disk()->putFile('servis/diagnosa', $foto);
+                $uploadedPath = Storage::disk()->putFile('servis/diagnosa', $foto);
+
+                if (! is_string($uploadedPath) || $uploadedPath === '') {
+                    throw new \RuntimeException('Gagal mengunggah foto diagnosa ke penyimpanan.');
+                }
+
+                $fotoPaths[] = $uploadedPath;
             }
         }
 
