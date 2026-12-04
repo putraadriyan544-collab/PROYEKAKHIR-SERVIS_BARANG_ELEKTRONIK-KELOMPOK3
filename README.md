@@ -42,7 +42,7 @@ Aplikasi web berbasis Laravel untuk mengelola operasional konter servis HP dan b
 ## Petunjuk Instalasi (Lokal)
 
 ### Prasyarat
-- PHP >= 8.3 (aktifkan ekstensi `pdo_pgsql` jika menggunakan PostgreSQL/Supabase, atau `pdo_mysql` untuk MySQL)
+- PHP >= 8.4 (aktifkan ekstensi `pdo_pgsql` jika menggunakan PostgreSQL/Supabase, atau `pdo_mysql` untuk MySQL)
 - Composer
 - Node.js & npm
 - Database (MySQL / PostgreSQL / SQLite)
