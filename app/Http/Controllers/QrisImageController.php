@@ -3,19 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\PengaturanQris;
-use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class QrisImageController extends Controller
 {
-    public function __invoke(): StreamedResponse
+    public function __invoke(): Response
     {
         $qris = PengaturanQris::query()->first();
 
-        if (! $qris?->qris_path || ! Storage::disk()->exists($qris->qris_path)) {
-            abort(404);
-        }
-
-        return Storage::disk()->response($qris->qris_path);
+        return $this->respondWithStorageFile($qris?->qris_path);
     }
 }

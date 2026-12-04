@@ -6,12 +6,11 @@ use App\Models\LaporanKerusakan;
 use App\Models\Servis;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class ServisFotoKerusakanController extends Controller
 {
-    public function __invoke(Servis $servis, LaporanKerusakan $laporan): StreamedResponse
+    public function __invoke(Servis $servis, LaporanKerusakan $laporan): Response
     {
         Gate::authorize('view', $servis);
 
@@ -28,10 +27,6 @@ class ServisFotoKerusakanController extends Controller
             abort(403);
         }
 
-        if (! $laporan->foto_path || ! Storage::disk()->exists($laporan->foto_path)) {
-            abort(404);
-        }
-
-        return Storage::disk()->response($laporan->foto_path);
+        return $this->respondWithStorageFile($laporan->foto_path);
     }
 }

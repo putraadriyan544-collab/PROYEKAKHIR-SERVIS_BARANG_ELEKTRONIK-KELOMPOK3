@@ -4,22 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Servis;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class ServisFotoDiagnosaController extends Controller
 {
-    public function __invoke(Servis $servis, int $index): StreamedResponse
+    public function __invoke(Servis $servis, int $index): Response
     {
         Gate::authorize('view', $servis);
 
         $paths = $servis->foto_diagnosa_paths ?? [];
         $path = $paths[$index] ?? null;
 
-        if (! is_string($path) || ! Storage::disk()->exists($path)) {
-            abort(404);
-        }
-
-        return Storage::disk()->response($path);
+        return $this->respondWithStorageFile(is_string($path) ? $path : null);
     }
 }
