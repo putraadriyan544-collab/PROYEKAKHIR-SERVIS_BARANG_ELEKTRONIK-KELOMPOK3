@@ -173,4 +173,26 @@ class KategoriHpTest extends TestCase
             ->assertRedirect();
         $this->assertDatabaseHas('tipe_hps', ['merk_id' => $merkIos->id, 'nama' => 'iPhone 16 Pro Max']);
     }
+
+    public function test_admin_can_safely_delete_merk(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $platform = Platform::create(['nama' => 'Android']);
+        $merkKosong = Merk::create(['platform_id' => $platform->id, 'nama' => 'Sony']);
+        $merkBerisi = Merk::create(['platform_id' => $platform->id, 'nama' => 'Asus']);
+        TipeHp::create(['merk_id' => $merkBerisi->id, 'nama' => 'ROG Phone 8']);
+
+        // Merk tanpa tipe HP berhasil dihapus
+        $this->actingAs($admin)
+            ->delete(route('admin.merks.destroy', $merkKosong))
+            ->assertRedirect(route('admin.kategori-hp.index', ['platform_id' => $platform->id]))
+            ->assertSessionHas('status', 'Merk HP berhasil dihapus.');
+        $this->assertDatabaseMissing('merks', ['id' => $merkKosong->id]);
+
+        // Merk yang masih punya tipe HP ditolak
+        $this->actingAs($admin)
+            ->delete(route('admin.merks.destroy', $merkBerisi))
+            ->assertSessionHasErrors('merk');
+        $this->assertDatabaseHas('merks', ['id' => $merkBerisi->id]);
+    }
 }

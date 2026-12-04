@@ -78,6 +78,20 @@
                                         {{ $merk->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                                     </button>
                                 </form>
+                                <form
+                                    method="POST"
+                                    action="{{ route('admin.merks.destroy', $merk) }}"
+                                    data-confirm-title="Konfirmasi Hapus Merk"
+                                    data-confirm-message="Apakah Anda yakin ingin menghapus merk {{ $merk->nama }}?"
+                                    data-confirm-button="Ya, Hapus"
+                                    data-confirm-variant="danger"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-xs font-semibold text-error hover:underline">
+                                        Hapus
+                                    </button>
+                                </form>
                             </div>
                         </div>
 

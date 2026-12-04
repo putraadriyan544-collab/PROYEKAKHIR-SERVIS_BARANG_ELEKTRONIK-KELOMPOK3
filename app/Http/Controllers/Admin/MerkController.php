@@ -31,4 +31,20 @@ class MerkController extends Controller
             ->route('admin.kategori-hp.index', ['platform_id' => $merk->platform_id, 'merk_id' => $merk->id])
             ->with('status', 'Nama merk HP berhasil diperbarui.');
     }
+
+    public function destroy(Merk $merk): RedirectResponse
+    {
+        if ($merk->tipeHps()->exists()) {
+            return redirect()
+                ->route('admin.kategori-hp.index', ['platform_id' => $merk->platform_id, 'merk_id' => $merk->id])
+                ->withErrors(['merk' => 'Merk HP tidak dapat dihapus karena masih memiliki tipe HP. Hapus tipe HP terkait terlebih dahulu atau nonaktifkan merk.']);
+        }
+
+        $platformId = $merk->platform_id;
+        $merk->delete();
+
+        return redirect()
+            ->route('admin.kategori-hp.index', ['platform_id' => $platformId])
+            ->with('status', 'Merk HP berhasil dihapus.');
+    }
 }
