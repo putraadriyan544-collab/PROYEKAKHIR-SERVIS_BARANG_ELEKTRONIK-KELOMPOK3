@@ -1,58 +1,115 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HidayahService — Sistem Manajemen Servis HP & Elektronik
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis Laravel untuk mengelola operasional konter servis HP dan barang elektronik secara terintegrasi, mulai dari penerimaan unit, diagnosa teknisi, persetujuan biaya oleh pelanggan, manajemen stok sparepart, *Quality Control* (QC), perhitungan komisi otomatis, hingga pelacakan status servis secara publik.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Halaman Publik & Tracking
+- **Landing Page & Informasi Toko**: Menampilkan informasi alamat workshop, kontak (WhatsApp, Instagram, TikTok), jam operasional, dan FAQ yang dapat dikelola langsung oleh Admin.
+- **Tracking Servis (`/tracking`)**: Pelanggan dapat memantau progres perbaikan HP tanpa perlu login cukup dengan memasukkan kode servis dari struk awal.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Admin (`role:admin`)
+- **Penerimaan Servis & Struk Awal**: Input data pelanggan (otomatis membuat akun baru bila belum terdaftar), merk/tipe HP, keluhan, foto kondisi awal, dan cetak struk awal.
+- **Persetujuan, DP & Pengeluaran Stok**: Mencatat uang muka (DP), mewakili persetujuan pelanggan bila konfirmasi dilakukan *offline*, serta mengeluarkan/mengembalikan stok sparepart.
+- **Penanganan Part Tambahan & Insiden Kerusakan**: Menyetujui/membatalkan pengajuan part tambahan, memberi label kerusakan (`KR`/`KB`/`KK`) pada laporan teknisi, serta mengeluarkan stok pengganti.
+- **Penyerahan & Servis Batal**: Mencatat pelunasan, menyelesaikan servis, mencetak struk selesai, serta memproses servis yang dibatalkan (termasuk pencatatan biaya diagnosa).
+- **Master Data & Pengaturan**: Manajemen akun, kategori HP (Merk & Tipe HP), stok & mutasi sparepart, riwayat harga, pengaturan persentase komisi/potongan, pengaturan metode pembayaran (QRIS & Rekening Bank), pengaturan landing page, dan cetak laporan.
 
-## Learning Laravel
+### 3. Teknisi (`role:teknisi`)
+- **Dashboard Tugas**: Melihat daftar unit servis yang ditugaskan.
+- **Diagnosa**: Mengunggah foto hasil diagnosa, mencatat kerusakan, memilih kebutuhan sparepart, estimasi biaya, dan garansi.
+- **Perbaikan & QC**: Mengerjakan perbaikan, mengajukan part tambahan atau laporan kerusakan (+ foto bukti) bila terjadi kendala, mengirim unit ke tahap QC, serta mengisi hasil uji QC.
+- **Laporan Teknisi**: Memantau riwayat pekerjaan dan komisi.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 4. Pelanggan (`role:pelanggan`)
+- **Dashboard Pelanggan**: Melihat riwayat dan status unit yang sedang diservis (wajib mengganti password awal saat login pertama kali).
+- **Persetujuan Biaya**: Melihat foto diagnosa dan rincian estimasi biaya, lalu menyetujui atau menolak servis maupun pengajuan part tambahan.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi yang Digunakan
 
-## Agentic Development
+- **Backend**: PHP `^8.3`, Laravel Framework `^13.17`
+- **Autentikasi & Hak Akses**: Laravel Breeze, Laravel Sanctum `^4.0`, Spatie Laravel Permission `^8.5`
+- **Frontend**: Blade, Tailwind CSS `^4.0`, Alpine.js `^3.4`, Vite `^8.0`
+- **Database**: PostgreSQL (Supabase) / MySQL / SQLite
+- **Penyimpanan File**: Local Storage (pengembangan lokal) & S3-Compatible / Supabase Storage (production Vercel)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Petunjuk Instalasi (Lokal)
 
-php artisan boost:install
-```
+### Prasyarat
+- PHP >= 8.3 (aktifkan ekstensi `pdo_pgsql` jika menggunakan PostgreSQL/Supabase, atau `pdo_mysql` untuk MySQL)
+- Composer
+- Node.js & npm
+- Database (MySQL / PostgreSQL / SQLite)
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Langkah Instalasi
 
-## Contributing
+1. **Clone repositori**
+   ```bash
+   git clone https://github.com/putraadriyan544-collab/PROYEKAKHIR-SERVIS_BARANG_ELEKTRONIK-KELOMPOK3.git
+   cd PROYEKAKHIR-SERVIS_BARANG_ELEKTRONIK-KELOMPOK3
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install dependensi PHP dan JavaScript**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Code of Conduct
+3. **Siapkan file environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. **Konfigurasi database di `.env`**
+   Sesuaikan pengaturan `DB_*` dengan database lokal Anda (atau Session Pooler Supabase port `5432` jika langsung terhubung ke Supabase).
 
-## Security Vulnerabilities
+5. **Jalankan migrasi dan seeder**
+   ```bash
+   php artisan migrate --seed
+   ```
+   *(Gunakan `php artisan migrate:fresh --seed` hanya di lingkungan lokal/pengujian, jangan di database production yang sudah berisi data).*
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+6. **Build aset frontend & jalankan server**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Akses aplikasi melalui `http://localhost:8000`.
 
-## License
+### Catatan Deployment (Vercel + Supabase)
+- Proyek ini sudah dilengkapi `api/index.php`, `vercel.json`, dan `.vercelignore` untuk deployment serverless di Vercel (`Output Directory: public`, `Framework Preset: Other`).
+- Gunakan **Transaction Pooler (port `6543`)** untuk `DB_PORT` di Environment Variables Vercel, serta `SESSION_DRIVER=database` dan `LOG_CHANNEL=stderr`.
+- Untuk penyimpanan gambar pada lingkungan serverless, atur `FILESYSTEM_DISK=s3` beserta kredensial S3 Supabase (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_USE_PATH_STYLE_ENDPOINT=true`).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Alur Penggunaan Aplikasi
+
+1. **Pengaturan Awal (Admin)**
+   Admin menyiapkan data master (Merk & Tipe HP, Stok Sparepart), mengatur pembagian hasil di **Pengaturan Persentase**, serta mengisi metode pembayaran (QRIS / Rekening Bank) dan informasi toko di **Pengaturan Landing Page**.
+
+2. **Penerimaan Unit (Admin)**
+   Saat pelanggan datang, Admin menginput data pelanggan, tipe HP, keluhan, dan foto kondisi awal di menu **Servis → Penerimaan**, lalu mencetak **Struk Awal** yang berisi kode tracking.
+
+3. **Pemeriksaan & Diagnosa (Teknisi)**
+   Teknisi memeriksa unit pada menu **Diagnosa**, mengunggah foto kerusakan, menentukan sparepart yang dibutuhkan, serta mengisi estimasi biaya dan garansi.
+
+4. **Persetujuan Biaya & DP (Pelanggan / Admin)**
+   Pelanggan login (atau memantau via **Tracking**) untuk melihat hasil diagnosa dan menekan **Setuju** (atau diwakili Admin jika konfirmasi via WhatsApp).
+   - *Jika ditolak*: Servis masuk ke menu **Servis Batal**, Admin dapat mencatat biaya diagnosa (bila ada) dan mengembalikan HP.
+   - *Jika disetujui*: Admin mencatat **DP** (jika wajib DP), mengeluarkan stok sparepart dari gudang, lalu menekan **Mulai Perbaikan**.
+
+5. **Perbaikan & Quality Control (Teknisi)**
+   Teknisi mengerjakan perbaikan. Jika ditemukan kerusakan tambahan atau part rusak saat pemasangan, teknisi mengajukan **Part Tambahan** atau **Laporan Kerusakan** (+ foto bukti) untuk diproses Admin/Pelanggan. Setelah selesai, teknisi mengirim unit ke **QC Penyerahan** dan menyimpan hasil pengujian.
+
+6. **Pelunasan & Penyerahan (Admin)**
+   Admin membuka menu **Penyerahan**, mencatat sisa **Pelunasan** (total biaya dikurangi DP), menyelesaikan servis, dan mencetak **Struk Selesai**. Pendapatan toko, mutasi stok, dan komisi teknisi tercatat otomatis di menu **Laporan**.
+   
+link hosting :https://proyekakhir-servis-barang-elektroni.vercel.app/
