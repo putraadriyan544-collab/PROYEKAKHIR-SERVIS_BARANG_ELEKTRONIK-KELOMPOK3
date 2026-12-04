@@ -31,7 +31,7 @@ class PenerimaanServisService
         $fotoPath = null;
 
         if ($fotoAwal !== null) {
-            $fotoPath = Storage::disk('local')->putFile('servis/awal', $fotoAwal);
+            $fotoPath = Storage::disk()->putFile('servis/awal', $fotoAwal);
         }
 
         return DB::transaction(function () use ($data, $admin, $fotoPath): array {

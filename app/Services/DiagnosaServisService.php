@@ -37,7 +37,7 @@ class DiagnosaServisService
         $fotoPaths = [];
         foreach ($fotos as $foto) {
             if ($foto instanceof UploadedFile) {
-                $fotoPaths[] = Storage::disk('local')->putFile('servis/diagnosa', $foto);
+                $fotoPaths[] = Storage::disk()->putFile('servis/diagnosa', $foto);
             }
         }
 
@@ -143,7 +143,7 @@ class DiagnosaServisService
             );
         } catch (\Throwable $e) {
             foreach ($fotoPaths as $path) {
-                Storage::disk('local')->delete($path);
+                Storage::disk()->delete($path);
             }
 
             throw $e;

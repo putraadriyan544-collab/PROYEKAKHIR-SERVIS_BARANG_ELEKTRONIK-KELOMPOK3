@@ -16,10 +16,10 @@ class ServisFotoDiagnosaController extends Controller
         $paths = $servis->foto_diagnosa_paths ?? [];
         $path = $paths[$index] ?? null;
 
-        if (! is_string($path) || ! Storage::disk('local')->exists($path)) {
+        if (! is_string($path) || ! Storage::disk()->exists($path)) {
             abort(404);
         }
 
-        return Storage::disk('local')->response($path);
+        return Storage::disk()->response($path);
     }
 }

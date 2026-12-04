@@ -28,7 +28,7 @@ class PerbaikanServisService
      */
     public function buatLaporanKerusakan(Servis $servis, array $data, User $teknisi, UploadedFile $foto): LaporanKerusakan
     {
-        $fotoPath = Storage::disk('local')->putFile('servis/kerusakan', $foto);
+        $fotoPath = Storage::disk()->putFile('servis/kerusakan', $foto);
 
         try {
             return DB::transaction(function () use ($servis, $data, $teknisi, $fotoPath): LaporanKerusakan {
@@ -65,7 +65,7 @@ class PerbaikanServisService
                 ]);
             });
         } catch (\Throwable $e) {
-            Storage::disk('local')->delete($fotoPath);
+            Storage::disk()->delete($fotoPath);
 
             throw $e;
         }
@@ -287,7 +287,7 @@ class PerbaikanServisService
         });
 
         if ($fotoPath !== '') {
-            Storage::disk('local')->delete($fotoPath);
+            Storage::disk()->delete($fotoPath);
         }
     }
 }

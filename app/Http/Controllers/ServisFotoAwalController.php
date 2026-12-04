@@ -13,10 +13,10 @@ class ServisFotoAwalController extends Controller
     {
         Gate::authorize('view', $servis);
 
-        if (! $servis->foto_awal_path || ! Storage::disk('local')->exists($servis->foto_awal_path)) {
+        if (! $servis->foto_awal_path || ! Storage::disk()->exists($servis->foto_awal_path)) {
             abort(404);
         }
 
-        return Storage::disk('local')->response($servis->foto_awal_path);
+        return Storage::disk()->response($servis->foto_awal_path);
     }
 }

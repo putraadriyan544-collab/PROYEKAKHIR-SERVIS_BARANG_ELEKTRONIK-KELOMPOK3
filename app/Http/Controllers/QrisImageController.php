@@ -12,10 +12,10 @@ class QrisImageController extends Controller
     {
         $qris = PengaturanQris::query()->first();
 
-        if (! $qris?->qris_path || ! Storage::disk('local')->exists($qris->qris_path)) {
+        if (! $qris?->qris_path || ! Storage::disk()->exists($qris->qris_path)) {
             abort(404);
         }
 
-        return Storage::disk('local')->response($qris->qris_path);
+        return Storage::disk()->response($qris->qris_path);
     }
 }

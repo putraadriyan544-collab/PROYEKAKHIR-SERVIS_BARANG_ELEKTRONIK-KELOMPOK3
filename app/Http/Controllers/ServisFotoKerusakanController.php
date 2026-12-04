@@ -28,10 +28,10 @@ class ServisFotoKerusakanController extends Controller
             abort(403);
         }
 
-        if (! $laporan->foto_path || ! Storage::disk('local')->exists($laporan->foto_path)) {
+        if (! $laporan->foto_path || ! Storage::disk()->exists($laporan->foto_path)) {
             abort(404);
         }
 
-        return Storage::disk('local')->response($laporan->foto_path);
+        return Storage::disk()->response($laporan->foto_path);
     }
 }

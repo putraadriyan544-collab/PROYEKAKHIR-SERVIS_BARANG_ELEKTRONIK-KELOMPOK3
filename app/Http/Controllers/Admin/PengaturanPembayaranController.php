@@ -25,11 +25,11 @@ class PengaturanPembayaranController extends Controller
         $qris = PengaturanQris::query()->firstOrNew([]);
 
         if ($request->hasFile('qris_image')) {
-            if ($qris->qris_path && Storage::disk('local')->exists($qris->qris_path)) {
-                Storage::disk('local')->delete($qris->qris_path);
+            if ($qris->qris_path && Storage::disk()->exists($qris->qris_path)) {
+                Storage::disk()->delete($qris->qris_path);
             }
 
-            $qris->qris_path = $request->file('qris_image')->store('metode-pembayaran/qris', 'local');
+            $qris->qris_path = $request->file('qris_image')->store('metode-pembayaran/qris');
         }
 
         $qris->nama_pemilik = $request->validated('nama_pemilik');
@@ -46,8 +46,8 @@ class PengaturanPembayaranController extends Controller
         $qris = PengaturanQris::query()->first();
 
         if ($qris) {
-            if ($qris->qris_path && Storage::disk('local')->exists($qris->qris_path)) {
-                Storage::disk('local')->delete($qris->qris_path);
+            if ($qris->qris_path && Storage::disk()->exists($qris->qris_path)) {
+                Storage::disk()->delete($qris->qris_path);
             }
 
             $qris->delete();
