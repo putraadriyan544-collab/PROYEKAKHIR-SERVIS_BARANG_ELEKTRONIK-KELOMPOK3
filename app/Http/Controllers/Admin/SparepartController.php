@@ -25,14 +25,26 @@ class SparepartController extends Controller
     public function index(Request $request): View
     {
         $search = $request->string('q')->trim()->toString();
+        $terms = $search !== ''
+            ? array_values(array_filter(preg_split('/\s+/', mb_strtolower($search)) ?: []))
+            : [];
 
         $spareparts = Sparepart::query()
             ->with(['tipeHps.merk.platform'])
-            ->when($search !== '', function ($query) use ($search): void {
-                $query->where(function ($sub) use ($search): void {
-                    $sub->where('nama', 'like', "%{$search}%")
-                        ->orWhereHas('tipeHps', fn ($q) => $q->where('nama', 'like', "%{$search}%"));
-                });
+            ->when($terms !== [], function ($query) use ($terms): void {
+                foreach ($terms as $term) {
+                    $like = "%{$term}%";
+
+                    $query->where(function ($sub) use ($like): void {
+                        $sub->whereRaw('LOWER(spareparts.nama) LIKE ?', [$like])
+                            ->orWhereHas('tipeHps', function ($tipeQuery) use ($like): void {
+                                $tipeQuery->whereRaw('LOWER(tipe_hps.nama) LIKE ?', [$like])
+                                    ->orWhereHas('merk', function ($merkQuery) use ($like): void {
+                                        $merkQuery->whereRaw('LOWER(merks.nama) LIKE ?', [$like]);
+                                    });
+                            });
+                    });
+                }
             })
             ->latest('id')
             ->paginate(15)

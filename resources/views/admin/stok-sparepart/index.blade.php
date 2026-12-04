@@ -138,8 +138,11 @@
     </section>
 
     <form method="GET" action="{{ route('admin.stok-sparepart.index') }}" class="flex gap-2">
-        <input type="search" name="q" value="{{ $search }}" placeholder="Cari nama sparepart atau tipe HP..." class="flex-1 rounded-lg border border-outline-variant bg-white px-3.5 py-2 text-sm">
+        <input type="search" name="q" value="{{ $search }}" placeholder="Cari nama sparepart, merk, atau tipe HP (misal: Samsung A54)..." class="flex-1 rounded-lg border border-outline-variant bg-white px-3.5 py-2 text-sm">
         <button type="submit" class="px-4 py-2 rounded-lg border border-outline-variant bg-white text-sm font-semibold hover:bg-surface-low">Cari</button>
+        @if ($search !== '')
+            <a href="{{ route('admin.stok-sparepart.index') }}" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-low text-sm font-semibold text-on-surface-variant hover:bg-surface">Reset</a>
+        @endif
     </form>
 
     <section class="rounded-xl bg-white border border-outline-variant overflow-hidden">
