@@ -31,7 +31,7 @@ Aplikasi web berbasis Laravel untuk mengelola operasional konter servis HP dan b
 
 ## Teknologi yang Digunakan
 
-- **Backend**: PHP `^8.3`, Laravel Framework `^13.17`
+- **Backend**: PHP `^8.4`, Laravel Framework `^13.17`
 - **Autentikasi & Hak Akses**: Laravel Breeze, Laravel Sanctum `^4.0`, Spatie Laravel Permission `^8.5`
 - **Frontend**: Blade, Tailwind CSS `^4.0`, Alpine.js `^3.4`, Vite `^8.0`
 - **Database**: PostgreSQL (Supabase) / MySQL / SQLite
