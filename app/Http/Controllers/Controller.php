@@ -12,14 +12,18 @@ abstract class Controller
      */
     protected function respondWithStorageFile(?string $path): Response
     {
-        $disk = Storage::disk();
-
-        if (! is_string($path) || $path === '' || $path === 'false' || $path === '0' || ! $disk->exists($path)) {
+        if (! is_string($path) || $path === '' || $path === 'false' || $path === '0') {
             abort(404);
         }
 
+        $disk = Storage::disk();
+
         if ($disk->providesTemporaryUrls()) {
             return redirect()->away($disk->temporaryUrl($path, now()->addMinutes(5)));
+        }
+
+        if (! $disk->exists($path)) {
+            abort(404);
         }
 
         return $disk->response($path);
